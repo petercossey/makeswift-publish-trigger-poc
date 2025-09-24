@@ -45,6 +45,11 @@ const handler = MakeswiftApiHandler(process.env.MAKESWIFT_SITE_API_KEY, {
       },
     ];
   },
+  events: {
+    onPublish: async () => {
+      console.log('Makeswift content published! Timestamp:', new Date().toISOString());
+    },
+  },
 });
 
 export { handler as GET, handler as POST };
